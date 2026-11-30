@@ -8,6 +8,8 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.IMU;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
 /**
  * For now the reason we have a Robot class is to prevent duplicate code between our Autons and Teleop classes
  * So instead of copying and pasting code between both, we just make a Team37244Robot object
@@ -176,7 +178,7 @@ public class Team37244Robot {
      * @param rx right joystick x to control rotation
      */
     public void fieldCentricDrive(double x, double y, double rx) {
-        double botHeading = imu.getRobotYawPitchRollAngles().getYaw();
+        double botHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
         // We rotate the left joystick vector <x, y> by botHeading
         // Then we pass in this new rotated vector to robotCentricDrive,
         // since the vector now points in the direction from the robot's point of view.
@@ -306,8 +308,8 @@ public class Team37244Robot {
         }
     }
 
-    public double getIMUYaw() {
-        return imu.getRobotYawPitchRollAngles().getYaw();
+    public double getIMUYawRadians() {
+        return imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
     }
 
     public void resetIMUYaw() {

@@ -81,9 +81,9 @@ public class Team37244StuyTownTeleop extends OpMode {
         // === DRIVER STATION TELEMETRY INFO ===
         telemetry.addData("Front Drive", "left font (%.2f), right font (%.2f)", robot.getLeftFrontDrivePower(), robot.getRightFrontDrivePower());
         telemetry.addData("Back Drive", "left back (%.2f), right back (%.2f)", robot.getLeftBackDrivePower(), robot.getRightBackDrivePower());
-        telemetry.addData("IMU Yaw", "robot yaw (%.2f)", robot.getIMUYaw());
-        telemetry.addData("Plow State", "robot yaw (%s)", robot.getCurrentPlowStateAsString());
-        telemetry.addData("Intake State", "robot yaw (%s)", robot.getCurrentIntakeStateAsString());
+        telemetry.addData("IMU Yaw", "imu yaw radians (%.2f)", robot.getIMUYawRadians());
+        telemetry.addData("Plow State", "plow state (%s)", robot.getCurrentPlowStateAsString());
+        telemetry.addData("Intake State", "intake state (%s)", robot.getCurrentIntakeStateAsString());
     }
 
     /*
