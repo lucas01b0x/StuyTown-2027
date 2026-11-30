@@ -56,7 +56,7 @@ public class Team37244StuyTownTeleop extends OpMode {
         // Change State
         if (gamepad1.triangle) {
             robot.setCurrentPlowState(Team37244Robot.PlowState.STOWING);
-        } else if (gamepad1.x) {
+        } else if (gamepad1.cross) {
             robot.setCurrentPlowState(Team37244Robot.PlowState.DEPLOYING);
         } else if (robot.getCurrentPlowState() == Team37244Robot.PlowState.DEPLOYING) {
             // If button not pressed, switch to lower power hold
@@ -91,5 +91,7 @@ public class Team37244StuyTownTeleop extends OpMode {
      */
     @Override
     public void stop() {
+        robot.setCurrentIntakeState(Team37244Robot.IntakeState.STOP);
+        robot.setCurrentPlowState(Team37244Robot.PlowState.STOP);
     }
 }

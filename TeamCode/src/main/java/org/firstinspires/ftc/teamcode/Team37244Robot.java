@@ -45,7 +45,7 @@ public class Team37244Robot {
     final double PLOW_DEPLOYING_POWER = 1;
     final double PLOW_DEPLOY_HOLD_POWER = 0.1;
     final double PLOW_STOWING_POWER = -1;
-    final double PLOW_STOW_HOLD_POWER = -0.1;
+    final double PLOW_STOW_HOLD_POWER = -0.5;
 
     // === STATES ===
     public enum PlowState {
@@ -182,7 +182,6 @@ public class Team37244Robot {
         // We rotate the left joystick vector <x, y> by botHeading
         // Then we pass in this new rotated vector to robotCentricDrive,
         // since the vector now points in the direction from the robot's point of view.
-        rx = -rx; // Strafing is inverted for some reason
         double rotX = x * Math.cos(botHeading) - y * Math.sin(botHeading);
         double rotY = x * Math.sin(botHeading) + y * Math.cos(botHeading);
 
