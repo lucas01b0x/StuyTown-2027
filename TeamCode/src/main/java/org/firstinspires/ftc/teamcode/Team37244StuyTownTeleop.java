@@ -52,6 +52,20 @@ public class Team37244StuyTownTeleop extends OpMode {
 
         robot.fieldCentricDrive(-gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
+        // === SHOOTER ===
+        if (gamepad1.left_bumper) {
+            // TODO: if shooter up to speed, run indexer
+            robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
+        } else if (gamepad1.dpad_down) {
+            robot.setCurrentShooterState(Team37244Robot.ShooterState.REVERSE);
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.REVERSE);
+        } else {
+            // TODO: CHANGE THIS!!!
+            robot.setCurrentShooterState(Team37244Robot.ShooterState.STOP);
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
+        }
+
         // === PLOW ===
         // Change State
         if (gamepad1.triangle) {

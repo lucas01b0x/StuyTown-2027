@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
+import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -22,6 +24,9 @@ public class Team37244Robot {
     private DcMotor rightFrontDrive = null;
     private DcMotor rightBackDrive = null;
     private DcMotor intake = null;
+    private DcMotor indexer = null;
+    private DcMotor topShooter = null;
+    private DcMotor bottomShooter = null;
     private CRServo leftPlowServo = null;
     private CRServo rightPlowServo = null;
     private IMU imu = null;
@@ -40,6 +45,8 @@ public class Team37244Robot {
     private double rightBackDrivePower;
 
     // === MOTOR POWER CONSTANTS ===
+    final double INDEXER_FEED_POWER = 1;
+    final double INDEXER_REVERSE_POWER = -1;
     final double INTAKE_POWER = 1;
     final double OUTTAKE_POWER = -1;
     final double PLOW_DEPLOYING_POWER = 1;
@@ -64,6 +71,20 @@ public class Team37244Robot {
     }
     private IntakeState currentIntakeState = IntakeState.STOP;
 
+    public enum IndexerState {
+        FEED,
+        REVERSE,
+        STOP
+    }
+    private IndexerState currentIndexerState = IndexerState.STOP;
+
+    public enum ShooterState {
+        SHOOTING,
+        REVERSE,
+        STOP
+    }
+    private ShooterState currentShooterState = ShooterState.STOP;
+
     /**
      * Initialize robot. Should be called in init() of OpMode class
      */
@@ -79,6 +100,9 @@ public class Team37244Robot {
         leftBackDrive = hwMap.get(DcMotor.class, "left_back_drive");
         rightBackDrive = hwMap.get(DcMotor.class, "right_back_drive");
         intake = hwMap.get(DcMotor.class, "intake");
+        indexer = hwMap.get(DcMotor.class, "indexer");
+        topShooter = hwMap.get(DcMotor.class, "top_shooter");
+        bottomShooter = hwMap.get(DcMotor.class, "bottom_shooter");
         leftPlowServo = hwMap.get(CRServo.class, "left_plow");
         rightPlowServo = hwMap.get(CRServo.class, "right_plow");
 
@@ -103,8 +127,16 @@ public class Team37244Robot {
         rightFrontDrive.setZeroPowerBehavior(BRAKE);
         leftBackDrive.setZeroPowerBehavior(BRAKE);
         rightBackDrive.setZeroPowerBehavior(BRAKE);
-        // Intake as well
+
+        // Other mechanisms
         intake.setZeroPowerBehavior(BRAKE);
+
+        indexer.setZeroPowerBehavior(BRAKE);
+
+        topShooter.setZeroPowerBehavior(FLOAT);
+        topShooter.setDirection(DcMotor.Direction.FORWARD);
+        bottomShooter.setZeroPowerBehavior(FLOAT);
+        bottomShooter.setDirection(DcMotor.Direction.REVERSE);
 
         /*
          * set Plow servos to an initial value to initialize the servo controller
@@ -140,6 +172,46 @@ public class Team37244Robot {
                 break;
             case STOP:
                 intake.setPower(0);
+                break;
+        }
+    }
+
+    /**
+     * Runs indexer based on state
+     */
+    public void runIndexer() {
+        // Set Power
+        switch (currentIndexerState) {
+            case FEED:
+                indexer.setPower(INDEXER_FEED_POWER);
+                break;
+            case REVERSE:
+                intake.setPower(INDEXER_REVERSE_POWER);
+                break;
+            case STOP:
+                intake.setPower(0);
+                break;
+        }
+    }
+
+    /**
+     * Runs shooter based on state
+     * TODO: Use a PID loop and store target RPM as constant
+     */
+    public void runShooter() {
+        // Set Power
+        switch (currentShooterState) {
+            case SHOOTING:
+                topShooter.setPower(1);
+                bottomShooter.setPower(1);
+                break;
+            case REVERSE:
+                topShooter.setPower(-1);
+                bottomShooter.setPower(-1);
+                break;
+            case STOP:
+                topShooter.setPower(0);
+                bottomShooter.setPower(0);
                 break;
         }
     }
@@ -275,6 +347,48 @@ public class Team37244Robot {
                 return "INTAKING";
             case OUTTAKING:
                 return "OUTTAKING";
+            case STOP:
+                return "STOP";
+            default:
+                return "UNKNOWN";
+        }
+    }
+
+    public void setCurrentIndexerState(IndexerState state) {
+        currentIndexerState = state;
+    }
+
+    public IndexerState getCurrentIndexerState() {
+        return currentIndexerState;
+    }
+
+    public String getCurrentIndexerStateAsString() {
+        switch (currentIndexerState) {
+            case FEED:
+                return "FEED";
+            case REVERSE:
+                return "REVERSE";
+            case STOP:
+                return "STOP";
+            default:
+                return "UNKNOWN";
+        }
+    }
+
+    public void setCurrentShooterState(ShooterState currentShooterState) {
+        this.currentShooterState = currentShooterState;
+    }
+
+    public ShooterState getCurrentShooterState() {
+        return currentShooterState;
+    }
+
+    public String getCurrentShooterStateAsString() {
+        switch (currentShooterState) {
+            case SHOOTING:
+                return "SHOOTING";
+            case REVERSE:
+                return "REVERSE";
             case STOP:
                 return "STOP";
             default:
