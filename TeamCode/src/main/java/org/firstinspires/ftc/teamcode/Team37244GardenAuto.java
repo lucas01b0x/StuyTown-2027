@@ -49,8 +49,9 @@ public class Team37244GardenAuto extends LinearOpMode {
             return;
         }
 
-        // Reset timers at the beginning of auton
-        currentState = AutoState.DRIVE_FORWARD;
+        // Reset everything at beginning of auton
+        robot.resetIMUYaw();
+        currentState = AutoState.DRIVE_GARDEN;
         autoTimer.reset();
         stateTimer.reset();
 
@@ -84,10 +85,17 @@ public class Team37244GardenAuto extends LinearOpMode {
                     break;
 
                 case DRIVE_GARDEN:
-                    robot.fieldCentricDrive(0, 0.3, 0);
-                    if (stateTimer.seconds() >= 3) {
+                    robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+                    if (stateTimer.seconds() < 1) {
+                        robot.fieldCentricDrive(-0.5, 0.5, 0);
+                    }
+                    if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
+                        robot.fieldCentricDrive(0.5, 0.5, 0);
+                    } else if (stateTimer.seconds() >= 2 && stateTimer.seconds() < 3) {
+                        robot.fieldCentricDrive(0, 0.5, 0);
+                    } else if (stateTimer.seconds() >= 3) {
                         stateTimer.reset();
-                        currentState = AutoState.DRIVE_FORWARD;
+                        currentState = AutoState.COMPLETE;
                     }
                     break;
 
@@ -108,12 +116,6 @@ public class Team37244GardenAuto extends LinearOpMode {
                         currentState = AutoState.COMPLETE;
                     }
                     break;
-
-                case COMPLETE:
-                    robot.stopAllMotorsAndMechanisms();
-                    robot.setCurrentIntakeState(Team37244Robot.IntakeState.STOP);
-                    robot.setCurrentPlowState(Team37244Robot.PlowState.STOP);
-                    break;
             }
 
             telemetry.addData("State", currentState);
@@ -124,6 +126,8 @@ public class Team37244GardenAuto extends LinearOpMode {
 
             // Exit once the autonomous routine is complete
             if (currentState == AutoState.COMPLETE) {
+                robot.setCurrentIntakeState(Team37244Robot.IntakeState.STOP);
+                robot.setCurrentPlowState(Team37244Robot.PlowState.STOP);
                 robot.stopAllMotorsAndMechanisms();
                 break;
             }
