@@ -130,13 +130,14 @@ public class Team37244Robot {
 
         // Other mechanisms
         intake.setZeroPowerBehavior(BRAKE);
-
+        intake.setDirection(DcMotor.Direction.FORWARD);
         indexer.setZeroPowerBehavior(BRAKE);
+        indexer.setDirection(DcMotor.Direction.FORWARD);
 
         topShooter.setZeroPowerBehavior(FLOAT);
         topShooter.setDirection(DcMotor.Direction.FORWARD);
         bottomShooter.setZeroPowerBehavior(FLOAT);
-        bottomShooter.setDirection(DcMotor.Direction.REVERSE);
+        bottomShooter.setDirection(DcMotor.Direction.FORWARD);
 
         /*
          * set Plow servos to an initial value to initialize the servo controller
@@ -186,10 +187,10 @@ public class Team37244Robot {
                 indexer.setPower(INDEXER_FEED_POWER);
                 break;
             case REVERSE:
-                intake.setPower(INDEXER_REVERSE_POWER);
+                indexer.setPower(INDEXER_REVERSE_POWER);
                 break;
             case STOP:
-                intake.setPower(0);
+                indexer.setPower(0);
                 break;
         }
     }
@@ -203,7 +204,7 @@ public class Team37244Robot {
         switch (currentShooterState) {
             case SHOOTING:
                 topShooter.setPower(1);
-                bottomShooter.setPower(1);
+                bottomShooter.setPower(0.5);
                 break;
             case REVERSE:
                 topShooter.setPower(-1);

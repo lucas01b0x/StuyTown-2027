@@ -65,6 +65,8 @@ public class Team37244StuyTownTeleop extends OpMode {
             robot.setCurrentShooterState(Team37244Robot.ShooterState.STOP);
             robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
         }
+        robot.runShooter();
+        robot.runIndexer();
 
         // === PLOW ===
         // Change State
