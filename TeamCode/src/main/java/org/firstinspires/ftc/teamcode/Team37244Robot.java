@@ -251,6 +251,8 @@ public class Team37244Robot {
      * @param rx right joystick x to control rotation
      */
     public void fieldCentricDrive(double x, double y, double rx) {
+        // Negate y because positive should go forwards away from driver
+        y = -y;
         double botHeading = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
         // We rotate the left joystick vector <x, y> by botHeading
         // Then we pass in this new rotated vector to robotCentricDrive,

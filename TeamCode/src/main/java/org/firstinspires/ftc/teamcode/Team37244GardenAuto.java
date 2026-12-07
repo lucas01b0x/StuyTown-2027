@@ -24,11 +24,10 @@ public class Team37244GardenAuto extends LinearOpMode {
         SPIN_UP,
         SHOOT_PRELOAD,
         DRIVE_GARDEN,
-        DRIVE_FORWARD,
         LOADING_ZONE_PARK,
         COMPLETE
     }
-    private AutoState currentState = AutoState.DRIVE_FORWARD;
+    private AutoState currentState = AutoState.DRIVE_GARDEN;
 
     @Override
     public void runOpMode() {
@@ -38,6 +37,7 @@ public class Team37244GardenAuto extends LinearOpMode {
 
         // Ensure mechanisms start stopped
         robot.stopAllMotorsAndMechanisms();
+        robot.resetIMUYaw();
 
         telemetry.addLine("Autonomous initialized");
         telemetry.update();
@@ -49,8 +49,8 @@ public class Team37244GardenAuto extends LinearOpMode {
             return;
         }
 
-        // Reset timers at the beginning of auton
-        currentState = AutoState.DRIVE_FORWARD;
+        // Reset everything at beginning of auton
+        currentState = AutoState.DRIVE_GARDEN;
         autoTimer.reset();
         stateTimer.reset();
 
@@ -84,35 +84,33 @@ public class Team37244GardenAuto extends LinearOpMode {
                     break;
 
                 case DRIVE_GARDEN:
-                    robot.fieldCentricDrive(0, 0.3, 0);
-                    if (stateTimer.seconds() >= 3) {
-                        stateTimer.reset();
-                        currentState = AutoState.DRIVE_FORWARD;
+                    robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+                    if (stateTimer.seconds() < 1) {
+                        robot.fieldCentricDrive(-0.5, -0.5, 0);
                     }
-                    break;
-
-                case DRIVE_FORWARD:
-                    robot.fieldCentricDrive(1, 0, 0);
-                    if (stateTimer.seconds() >= 1) {
-                        robot.stopDriveMotors();
+                    if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
+                        robot.fieldCentricDrive(0.5, -0.5, 0);
+                    } else if (stateTimer.seconds() >= 2 && stateTimer.seconds() < 3) {
+                        robot.fieldCentricDrive(0, -0.5, 0);
+                    } else if (stateTimer.seconds() >= 3) {
                         stateTimer.reset();
                         currentState = AutoState.LOADING_ZONE_PARK;
                     }
                     break;
 
                 case LOADING_ZONE_PARK:
-                    robot.fieldCentricDrive(1, -0.3, 0);
-                    if (stateTimer.seconds() >= 1) {
-                        robot.stopDriveMotors();
+                    robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+                    if (stateTimer.seconds() < 1) {
+                        robot.fieldCentricDrive(-0.5, 0.5, 0);
+                    }
+                    if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
+                        robot.fieldCentricDrive(-1, 0, 0);
+                    } else if (stateTimer.seconds() >= 2 && stateTimer.seconds() < 3) {
+                        robot.fieldCentricDrive(0, -0.5, 0);
+                    } else if (stateTimer.seconds() >= 3) {
                         stateTimer.reset();
                         currentState = AutoState.COMPLETE;
                     }
-                    break;
-
-                case COMPLETE:
-                    robot.stopAllMotorsAndMechanisms();
-                    robot.setCurrentIntakeState(Team37244Robot.IntakeState.STOP);
-                    robot.setCurrentPlowState(Team37244Robot.PlowState.STOP);
                     break;
             }
 
