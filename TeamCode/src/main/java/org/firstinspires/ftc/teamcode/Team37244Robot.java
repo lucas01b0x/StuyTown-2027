@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT;
 
+import com.qualcomm.hardware.dfrobot.HuskyLens;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -29,6 +30,7 @@ public class Team37244Robot {
     private DcMotor bottomShooter = null;
     private CRServo leftPlowServo = null;
     private CRServo rightPlowServo = null;
+    private HuskyLens huskyLens = null;
     private IMU imu = null;
 
     private final int LAUNCHER_TARGET_VELOCITY = 1165; //2496 RPM
@@ -149,6 +151,11 @@ public class Team37244Robot {
         leftPlowServo.setDirection(CRServo.Direction.FORWARD);
         rightPlowServo.setDirection(CRServo.Direction.REVERSE);
 
+        // Retrieve the HuskeyLens from hardware map
+        huskyLens = hwMap.get(HuskyLens.class, "huskylens");
+        huskyLens.selectAlgorithm(HuskyLens.Algorithm.TAG_RECOGNITION);
+
+
         // Retrieve the IMU from the hardware map
         imu = hwMap.get(IMU.class, "imu");
         // Orientation parameters should match Control Hub on robot
@@ -239,6 +246,19 @@ public class Team37244Robot {
                 leftPlowServo.setPower(PLOW_STOW_HOLD_POWER);
                 rightPlowServo.setPower(PLOW_STOW_HOLD_POWER);
                 break;
+        }
+    }
+
+    /**
+     * Simply tells the drivetrain to rotate to an angle depending on
+     * where the HuskyLens camera sees the tags on the Hive
+     */
+    public void alignToHive() {
+        HuskyLens.Block[] blocks = huskyLens.blocks();
+        for (int i = 0; i < blocks.length; i++) {
+            blocks[i].x;
+            blocks[i].y;
+            blocks[i].id;
         }
     }
 
