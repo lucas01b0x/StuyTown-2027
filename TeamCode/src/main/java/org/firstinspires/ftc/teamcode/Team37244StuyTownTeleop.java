@@ -57,17 +57,17 @@ public class Team37244StuyTownTeleop extends OpMode {
         if (gamepad1.left_bumper) {
             // TODO: if shooter up to speed, run indexer
             robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
+            // robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
         } else if (gamepad1.dpad_down) {
             robot.setCurrentShooterState(Team37244Robot.ShooterState.REVERSE);
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.REVERSE);
+            // robot.setCurrentIndexerState(Team37244Robot.IndexerState.REVERSE);
         } else {
             // TODO: CHANGE THIS!!!
             robot.setCurrentShooterState(Team37244Robot.ShooterState.STOP);
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
+            // robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
         }
         robot.runShooter();
-        robot.runIndexer();
+        // robot.runIndexer();
 
         // === PLOW ===
         // Change State
@@ -84,16 +84,20 @@ public class Team37244StuyTownTeleop extends OpMode {
         }
         robot.runPlow();
 
-        // === INTAKE ===
+        // === INTAKE & INDEXER ===
         // Change State
         if (gamepad1.right_bumper) {
             robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
         } else if (gamepad1.right_trigger_pressed) {
             robot.setCurrentIntakeState(Team37244Robot.IntakeState.OUTTAKING);
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.REVERSE);
         } else {
             robot.setCurrentIntakeState(Team37244Robot.IntakeState.STOP);
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
         }
         robot.runIntake();
+        robot.runIndexer();
 
         // === DRIVER STATION TELEMETRY INFO ===
         telemetry.addData("Joysticks", "left x (%.2f), left y (%.2f)", gamepad1.left_stick_x, gamepad1.left_stick_y);
