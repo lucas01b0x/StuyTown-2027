@@ -4,11 +4,13 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
@@ -25,14 +27,14 @@ public class Team37244Robot {
     private DcMotor rightBackDrive = null;
     private DcMotor intake = null;
     private DcMotor indexer = null;
-    private DcMotor topShooter = null;
-    private DcMotor bottomShooter = null;
+    private DcMotorEx topShooter = null;
+    private DcMotorEx bottomShooter = null;
     private CRServo leftPlowServo = null;
     private CRServo rightPlowServo = null;
     private IMU imu = null;
 
-    private final int LAUNCHER_TARGET_VELOCITY = 1165; //2496 RPM
-    private final double LAUNCHER_MIN_VELOCITY = 1100; // 2357 RPM
+    private final int SHOOTER_TARGET_VELOCITY = 1165; //2496 RPM
+    private final double SHOOTER_MIN_VELOCITY = 1100; // 2357 RPM
 
     /*
      * These four variables store the power we need to apply to the motors. In other cases, we may
@@ -101,8 +103,8 @@ public class Team37244Robot {
         rightBackDrive = hwMap.get(DcMotor.class, "right_back_drive");
         intake = hwMap.get(DcMotor.class, "intake");
         indexer = hwMap.get(DcMotor.class, "indexer");
-        topShooter = hwMap.get(DcMotor.class, "top_shooter");
-        bottomShooter = hwMap.get(DcMotor.class, "bottom_shooter");
+        topShooter = hwMap.get(DcMotorEx.class, "top_shooter");
+        bottomShooter = hwMap.get(DcMotorEx.class, "bottom_shooter");
         leftPlowServo = hwMap.get(CRServo.class, "left_plow");
         rightPlowServo = hwMap.get(CRServo.class, "right_plow");
 
@@ -136,8 +138,13 @@ public class Team37244Robot {
 
         topShooter.setZeroPowerBehavior(FLOAT);
         topShooter.setDirection(DcMotor.Direction.FORWARD);
+        topShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        topShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
         bottomShooter.setZeroPowerBehavior(FLOAT);
         bottomShooter.setDirection(DcMotor.Direction.FORWARD);
+        bottomShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        bottomShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
+
 
         /*
          * set Plow servos to an initial value to initialize the servo controller
@@ -204,7 +211,7 @@ public class Team37244Robot {
         switch (currentShooterState) {
             case SHOOTING:
                 topShooter.setPower(1);
-                bottomShooter.setPower(0.5);
+                bottomShooter.setVelocity(SHOOTER_TARGET_VELOCITY);
                 break;
             case REVERSE:
                 topShooter.setPower(-1);
