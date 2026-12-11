@@ -13,6 +13,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 /**
  * For now the reason we have a Robot class is to prevent duplicate code between our Autons and Teleop classes
@@ -33,8 +34,8 @@ public class Team37244Robot {
     private CRServo rightPlowServo = null;
     private IMU imu = null;
 
-    private final int SHOOTER_TARGET_VELOCITY = 1165; //2496 RPM
-    private final double SHOOTER_MIN_VELOCITY = 1100; // 2357 RPM
+    private final int SHOOTER_TARGET_VELOCITY = 1000; //2496 RPM
+    private final double SHOOTER_MIN_VELOCITY = 900; // 2357 RPM
 
     /*
      * These four variables store the power we need to apply to the motors. In other cases, we may
@@ -406,6 +407,14 @@ public class Team37244Robot {
         }
     }
 
+    public double getTopShooterVelocity() {
+        return topShooter.getVelocity();
+    }
+
+    public double getBottomShooterVelocity() {
+        return bottomShooter.getVelocity();
+    }
+
     public void setCurrentPlowState(PlowState state) {
         currentPlowState = state;
     }
@@ -437,5 +446,14 @@ public class Team37244Robot {
 
     public void resetIMUYaw() {
         imu.resetYaw();
+    }
+
+    // Motor Currents
+    public double getTopShooterCurrent() {
+        return topShooter.getCurrent(CurrentUnit.AMPS);
+    }
+
+    public double getBottomShooterCurrent() {
+        return bottomShooter.getCurrent(CurrentUnit.AMPS);
     }
 }

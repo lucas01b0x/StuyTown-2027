@@ -57,18 +57,14 @@ public class Team37244StuyTownTeleop extends OpMode {
         if (gamepad1.left_bumper) {
             // TODO: if shooter up to speed, run indexer
             // Currently left bumper is a toggle
-            if (robot.getCurrentShooterState() == Team37244Robot.ShooterState.SHOOTING) {
-                robot.setCurrentShooterState(Team37244Robot.ShooterState.STOP);
-            } else {
-                robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
-            }
+            robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
             // robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
         } else if (gamepad1.dpad_down) {
             robot.setCurrentShooterState(Team37244Robot.ShooterState.REVERSE);
             // robot.setCurrentIndexerState(Team37244Robot.IndexerState.REVERSE);
         } else {
             // TODO: CHANGE THIS!!!
-            // robot.setCurrentShooterState(Team37244Robot.ShooterState.STOP);
+             robot.setCurrentShooterState(Team37244Robot.ShooterState.STOP);
             // robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
         }
         robot.runShooter();
@@ -111,6 +107,10 @@ public class Team37244StuyTownTeleop extends OpMode {
         telemetry.addData("IMU Yaw", "imu yaw radians (%.2f)", robot.getIMUYawRadians());
         telemetry.addData("Plow State", "plow state (%s)", robot.getCurrentPlowStateAsString());
         telemetry.addData("Intake State", "intake state (%s)", robot.getCurrentIntakeStateAsString());
+        telemetry.addData("Shooter State", "shooter state (%s)", robot.getCurrentShooterStateAsString());
+        telemetry.addData("Shooter Velocities", "top velocity (%.2f), bottom velocity (%.2f)", robot.getTopShooterVelocity(), robot.getBottomShooterVelocity());
+        telemetry.addData("Shooter Current", "top current (%.2f), bottom current (%.2f)", robot.getTopShooterCurrent(), robot.getBottomShooterCurrent());
+
     }
 
     /*
