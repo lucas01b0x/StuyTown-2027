@@ -54,6 +54,7 @@ public class Team37244Robot {
 
     // === MOTOR POWER CONSTANTS ===
     final double INDEXER_FEED_POWER = 1;
+    final double INDEXER_FEED_SLOW_POWER = 0.4;
     final double INDEXER_REVERSE_POWER = -1;
     final double INTAKE_POWER = 1;
     final double OUTTAKE_POWER = -1;
@@ -81,6 +82,7 @@ public class Team37244Robot {
 
     public enum IndexerState {
         FEED,
+        FEED_SLOW,
         REVERSE,
         STOP
     }
@@ -198,6 +200,9 @@ public class Team37244Robot {
         switch (currentIndexerState) {
             case FEED:
                 indexer.setPower(INDEXER_FEED_POWER);
+                break;
+            case FEED_SLOW:
+                indexer.setPower(INDEXER_FEED_SLOW_POWER);
                 break;
             case REVERSE:
                 indexer.setPower(INDEXER_REVERSE_POWER);

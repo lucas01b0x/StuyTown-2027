@@ -54,19 +54,16 @@ public class Team37244StuyTownTeleop extends OpMode {
         robot.fieldCentricDrive(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
         // === SHOOTER ===
-        if (gamepad1.left_bumper) {
-            // robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
-            // robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
-        } else if (gamepad1.dpad_down) {
+//        if (gamepad1.left_bumper) {
+//            robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
+//        } else
+        if (gamepad1.left_trigger_pressed) {
             robot.setCurrentShooterState(Team37244Robot.ShooterState.REVERSE);
-            // robot.setCurrentIndexerState(Team37244Robot.IndexerState.REVERSE);
         } else {
             // TODO: CHANGE THIS!!!
-             robot.setCurrentShooterState(Team37244Robot.ShooterState.STOP);
-            // robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
+            robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
         }
         robot.runShooter();
-        // robot.runIndexer();
 
         // === PLOW ===
         // Change State
@@ -83,19 +80,29 @@ public class Team37244StuyTownTeleop extends OpMode {
         }
         robot.runPlow();
 
-        // === INTAKE & INDEXER ===
+        // === INTAKE ===
         // Change State
-        if (gamepad1.right_bumper) {
+        if (gamepad1.left_bumper) {
             robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
+        } else if (gamepad1.right_bumper) {
+            robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
         } else if (gamepad1.right_trigger_pressed) {
             robot.setCurrentIntakeState(Team37244Robot.IntakeState.OUTTAKING);
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.REVERSE);
         } else {
             robot.setCurrentIntakeState(Team37244Robot.IntakeState.STOP);
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
         }
         robot.runIntake();
+
+        // === INDEXER ===
+        if (gamepad1.left_bumper) {
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
+        } else if (robot.getCurrentIntakeState() == Team37244Robot.IntakeState.INTAKING) {
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED_SLOW);
+        } else if (robot.getCurrentIntakeState() == Team37244Robot.IntakeState.OUTTAKING) {
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.REVERSE);
+        } else {
+            robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
+        }
         robot.runIndexer();
 
         // === DRIVER STATION TELEMETRY INFO ===
