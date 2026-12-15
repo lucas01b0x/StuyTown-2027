@@ -55,9 +55,7 @@ public class Team37244StuyTownTeleop extends OpMode {
 
         // === SHOOTER ===
         if (gamepad1.left_bumper) {
-            // TODO: if shooter up to speed, run indexer
-            // Currently left bumper is a toggle
-            robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
+            // robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
             // robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
         } else if (gamepad1.dpad_down) {
             robot.setCurrentShooterState(Team37244Robot.ShooterState.REVERSE);

@@ -34,8 +34,13 @@ public class Team37244Robot {
     private CRServo rightPlowServo = null;
     private IMU imu = null;
 
-    private final int SHOOTER_TARGET_VELOCITY = 1000; //2496 RPM
-    private final double SHOOTER_MIN_VELOCITY = 900; // 2357 RPM
+    private final int SHOOTER_TARGET_VELOCITY = 720; //2496 RPM
+    private final double SHOOTER_MIN_VELOCITY = 1100; // 2357 RPM
+    private final double SHOOTER_P = 60;
+    private final double SHOOTER_I = 0;
+    private final double SHOOTER_D = 0;
+    // private final double SHOOTER_F = 35;
+    private final double SHOOTER_F = 17.3;
 
     /*
      * These four variables store the power we need to apply to the motors. In other cases, we may
@@ -144,7 +149,7 @@ public class Team37244Robot {
         bottomShooter.setZeroPowerBehavior(FLOAT);
         bottomShooter.setDirection(DcMotor.Direction.FORWARD);
         bottomShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        bottomShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
+        bottomShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(SHOOTER_P, SHOOTER_I, SHOOTER_D, SHOOTER_F));
 
 
         /*
