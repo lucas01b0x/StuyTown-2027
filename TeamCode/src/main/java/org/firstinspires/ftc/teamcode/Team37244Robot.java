@@ -36,7 +36,8 @@ public class Team37244Robot {
 
     private final int SHOOTER_TARGET_VELOCITY = 720; //2496 RPM
     private final double SHOOTER_MIN_VELOCITY = 1100; // 2357 RPM
-    private final double SHOOTER_P = 60;
+    // private final double SHOOTER_P = 60;
+    private final double SHOOTER_P = 100;
     private final double SHOOTER_I = 0;
     private final double SHOOTER_D = 0;
     // private final double SHOOTER_F = 35;
