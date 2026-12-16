@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 // This is a simple auton where the bot shoots the preload and drives towards the loading zone
 
-@Autonomous(name = "Team37244SimpleParkAuto", group = "Testing")
+@Autonomous(name = "Team37244SimpleParkAuto", group = "Auto")
 public class Team37244SimpleParkAuto extends LinearOpMode {
     Team37244Robot robot;
 

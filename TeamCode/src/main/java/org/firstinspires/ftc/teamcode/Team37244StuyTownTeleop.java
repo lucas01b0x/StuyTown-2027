@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-@TeleOp(name = "Team37244StuyTownTeleop", group = "Testing")
+@TeleOp(name = "Team37244StuyTownTeleop", group = "Teleop")
 public class Team37244StuyTownTeleop extends OpMode {
 
     // Our robot object will handle all operations with hardware.

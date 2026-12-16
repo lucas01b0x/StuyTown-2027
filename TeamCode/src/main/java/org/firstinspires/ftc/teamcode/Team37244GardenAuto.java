@@ -8,7 +8,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 // This is a simple auton where the bot shoots the preload and drives towards the loading zone
 
-@Autonomous(name = "Team37244GardenAuto", group = "Testing")
+@Autonomous(name = "Team37244GardenAuto", group = "Auto")
 public class Team37244GardenAuto extends LinearOpMode {
     Team37244Robot robot;
 
@@ -87,8 +87,7 @@ public class Team37244GardenAuto extends LinearOpMode {
                     robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
                     if (stateTimer.seconds() < 1) {
                         robot.fieldCentricDrive(-0.5, -0.5, 0);
-                    }
-                    if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
+                    } else if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
                         robot.fieldCentricDrive(0.5, -0.5, 0);
                     } else if (stateTimer.seconds() >= 2 && stateTimer.seconds() < 3) {
                         robot.fieldCentricDrive(0, -0.5, 0);
@@ -102,8 +101,7 @@ public class Team37244GardenAuto extends LinearOpMode {
                     robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
                     if (stateTimer.seconds() < 1) {
                         robot.fieldCentricDrive(-0.5, 0.5, 0);
-                    }
-                    if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
+                    } else if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
                         robot.fieldCentricDrive(-1, 0, 0);
                     } else if (stateTimer.seconds() >= 2 && stateTimer.seconds() < 3) {
                         robot.fieldCentricDrive(0, -0.5, 0);
