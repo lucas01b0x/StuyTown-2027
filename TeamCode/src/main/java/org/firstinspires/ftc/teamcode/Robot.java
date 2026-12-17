@@ -5,7 +5,6 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -19,7 +18,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
  * For now the reason we have a Robot class is to prevent duplicate code between our Autons and Teleop classes
  * So instead of copying and pasting code between both, we just make a Team37244Robot object
  */
-public class Team37244Robot {
+public class Robot {
 
     // === Declare OpMode Members ===
     private DcMotor leftFrontDrive = null;
@@ -35,9 +34,9 @@ public class Team37244Robot {
     private IMU imu = null;
 
     private final int SHOOTER_TARGET_VELOCITY = 720; //2496 RPM
-    private final double SHOOTER_MIN_VELOCITY = 1100; // 2357 RPM
+    private final double SHOOTER_MIN_VELOCITY = 720; // 2357 RPM
     // private final double SHOOTER_P = 60;
-    private final double SHOOTER_P = 100;
+    private final double SHOOTER_P = 80;
     private final double SHOOTER_I = 0;
     private final double SHOOTER_D = 0;
     // private final double SHOOTER_F = 35;
@@ -59,9 +58,9 @@ public class Team37244Robot {
     final double INDEXER_REVERSE_POWER = -1;
     final double INTAKE_POWER = 1;
     final double OUTTAKE_POWER = -1;
-    final double PLOW_DEPLOYING_POWER = 1;
+    final double PLOW_DEPLOYING_POWER = 0.7;
     final double PLOW_DEPLOY_HOLD_POWER = 0.1;
-    final double PLOW_STOWING_POWER = -1;
+    final double PLOW_STOWING_POWER = -0.7;
     final double PLOW_STOW_HOLD_POWER = -0.5;
 
     // === STATES ===
@@ -424,6 +423,10 @@ public class Team37244Robot {
 
     public double getBottomShooterVelocity() {
         return bottomShooter.getVelocity();
+    }
+
+    public boolean shooterBottomVelocityAboveMin() {
+        return (bottomShooter.getVelocity() >= SHOOTER_MIN_VELOCITY);
     }
 
     public void setCurrentPlowState(PlowState state) {

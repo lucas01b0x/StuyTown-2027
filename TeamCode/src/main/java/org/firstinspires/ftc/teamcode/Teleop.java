@@ -1,27 +1,28 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
-import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-@TeleOp(name = "Team37244StuyTownTeleop", group = "Teleop")
-public class Team37244StuyTownTeleop extends OpMode {
+@TeleOp(name = "Teleop", group = "Teleop")
+public class Teleop extends OpMode {
 
     // Our robot object will handle all operations with hardware.
     // This Teleop class will only manage telemetry and controller input
-    Team37244Robot robot;
+    Robot robot;
+    FtcDashboard dashboard;
 
     /*
      * Code to run ONCE when the driver hits INIT
      */
     @Override
     public void init() {
-        robot = new Team37244Robot();
+        robot = new Robot();
         robot.init(hardwareMap);
 
-        FtcDashboard dashboard = FtcDashboard.getInstance();
-//        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
+        dashboard = FtcDashboard.getInstance();
+        // telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
         /*
          * Tell the driver that initialization is complete.
          */
@@ -57,54 +58,60 @@ public class Team37244StuyTownTeleop extends OpMode {
         robot.fieldCentricDrive(gamepad1.left_stick_x, -gamepad1.left_stick_y, gamepad1.right_stick_x);
 
         // === SHOOTER ===
-//        if (gamepad1.left_bumper) {
-//            robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
-//        } else
         if (gamepad1.left_trigger_pressed) {
-            robot.setCurrentShooterState(Team37244Robot.ShooterState.REVERSE);
+            // Reverse
+            robot.setCurrentShooterState(Robot.ShooterState.REVERSE);
         } else {
-            // TODO: CHANGE THIS!!!
-            robot.setCurrentShooterState(Team37244Robot.ShooterState.SHOOTING);
+            // Shooting
+            robot.setCurrentShooterState(Robot.ShooterState.SHOOTING);
         }
         robot.runShooter();
 
         // === PLOW ===
         // Change State
         if (gamepad1.triangle) {
-            robot.setCurrentPlowState(Team37244Robot.PlowState.STOWING);
+            robot.setCurrentPlowState(Robot.PlowState.STOWING);
         } else if (gamepad1.cross) {
-            robot.setCurrentPlowState(Team37244Robot.PlowState.DEPLOYING);
-        } else if (robot.getCurrentPlowState() == Team37244Robot.PlowState.DEPLOYING) {
+            robot.setCurrentPlowState(Robot.PlowState.DEPLOYING);
+        } else if (robot.getCurrentPlowState() == Robot.PlowState.DEPLOYING) {
             // If button not pressed, switch to lower power hold
-            robot.setCurrentPlowState(Team37244Robot.PlowState.DEPLOY_HOLD);
-        } else if (robot.getCurrentPlowState() == Team37244Robot.PlowState.STOWING) {
+            robot.setCurrentPlowState(Robot.PlowState.DEPLOY_HOLD);
+        } else if (robot.getCurrentPlowState() == Robot.PlowState.STOWING) {
             // If button not pressed, switch to lower power hold
-            robot.setCurrentPlowState(Team37244Robot.PlowState.STOW_HOLD);
+            robot.setCurrentPlowState(Robot.PlowState.STOW_HOLD);
         }
         robot.runPlow();
 
         // === INTAKE ===
         // Change State
         if (gamepad1.left_bumper) {
-            robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+            // Shooting
+            robot.setCurrentIntakeState(Robot.IntakeState.INTAKING);
         } else if (gamepad1.right_bumper) {
-            robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+            // Intaking
+            robot.setCurrentIntakeState(Robot.IntakeState.INTAKING);
         } else if (gamepad1.right_trigger_pressed) {
-            robot.setCurrentIntakeState(Team37244Robot.IntakeState.OUTTAKING);
+            // Outtaking
+            robot.setCurrentIntakeState(Robot.IntakeState.OUTTAKING);
         } else {
-            robot.setCurrentIntakeState(Team37244Robot.IntakeState.STOP);
+            // Stop
+            robot.setCurrentIntakeState(Robot.IntakeState.STOP);
         }
         robot.runIntake();
 
         // === INDEXER ===
         if (gamepad1.left_bumper) {
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED);
-        } else if (robot.getCurrentIntakeState() == Team37244Robot.IntakeState.INTAKING) {
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.FEED_SLOW);
-        } else if (robot.getCurrentIntakeState() == Team37244Robot.IntakeState.OUTTAKING) {
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.REVERSE);
+            // Shooting
+            robot.setCurrentIndexerState(Robot.IndexerState.FEED);
+        } else if (robot.getCurrentIntakeState() == Robot.IntakeState.INTAKING) {
+            // Intaking
+            robot.setCurrentIndexerState(Robot.IndexerState.FEED_SLOW);
+        } else if (robot.getCurrentIntakeState() == Robot.IntakeState.OUTTAKING) {
+            // Outtaking
+            robot.setCurrentIndexerState(Robot.IndexerState.REVERSE);
         } else {
-            robot.setCurrentIndexerState(Team37244Robot.IndexerState.STOP);
+            // Stop
+            robot.setCurrentIndexerState(Robot.IndexerState.STOP);
         }
         robot.runIndexer();
 
@@ -118,7 +125,13 @@ public class Team37244StuyTownTeleop extends OpMode {
         telemetry.addData("Shooter State", "shooter state (%s)", robot.getCurrentShooterStateAsString());
         telemetry.addData("Shooter Velocities", "top velocity (%.2f), bottom velocity (%.2f)", robot.getTopShooterVelocity(), robot.getBottomShooterVelocity());
         telemetry.addData("Shooter Current", "top current (%.2f), bottom current (%.2f)", robot.getTopShooterCurrent(), robot.getBottomShooterCurrent());
-
+        // === FTC DASHBOARD PACKETS ===
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("Shooter Bottom Velocity", robot.getBottomShooterVelocity());
+        packet.put("Shooter Top Velocity", robot.getTopShooterVelocity());
+        packet.put("Shooter Bottom Current", robot.getBottomShooterCurrent());
+        packet.put("Shooter Top Current", robot.getTopShooterCurrent());
+        dashboard.sendTelemetryPacket(packet);
     }
 
     /*
@@ -126,7 +139,7 @@ public class Team37244StuyTownTeleop extends OpMode {
      */
     @Override
     public void stop() {
-        robot.setCurrentIntakeState(Team37244Robot.IntakeState.STOP);
-        robot.setCurrentPlowState(Team37244Robot.PlowState.STOP);
+        robot.setCurrentIntakeState(Robot.IntakeState.STOP);
+        robot.setCurrentPlowState(Robot.PlowState.STOP);
     }
 }

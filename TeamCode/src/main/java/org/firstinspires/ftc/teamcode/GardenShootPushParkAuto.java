@@ -6,9 +6,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 // This is a simple auton where the bot shoots the preload and drives towards the loading zone
 
-@Autonomous(name = "Team37244PushAuto", group = "Auto")
-public class Team37244PushAuto extends LinearOpMode {
-    Team37244Robot robot;
+@Autonomous(name = "GardenShootPushParkAuto", group = "Auto")
+public class GardenShootPushParkAuto extends LinearOpMode {
+    Robot robot;
 
     // Autonomous timing
     private static final double AUTO_TIMEOUT_SECONDS = 29.0;
@@ -25,11 +25,11 @@ public class Team37244PushAuto extends LinearOpMode {
         LOADING_ZONE_PARK,
         COMPLETE
     }
-    private AutoState currentState = AutoState.PUSH;
+    private AutoState currentState = AutoState.SPIN_UP;
 
     @Override
     public void runOpMode() {
-        robot = new Team37244Robot();
+        robot = new Robot();
 
         robot.init(hardwareMap);
 
@@ -48,7 +48,7 @@ public class Team37244PushAuto extends LinearOpMode {
         }
 
         // Reset everything at beginning of auton
-        currentState = AutoState.PUSH;
+        currentState = AutoState.SPIN_UP;
         autoTimer.reset();
         stateTimer.reset();
 
@@ -58,36 +58,43 @@ public class Team37244PushAuto extends LinearOpMode {
                 currentState = AutoState.COMPLETE;
             }
 
+            robot.runShooter();
+            robot.runIndexer();
             robot.runIntake();
             // For now, plow is always stow
-            robot.setCurrentPlowState(Team37244Robot.PlowState.STOW_HOLD);
+            robot.setCurrentPlowState(Robot.PlowState.STOW_HOLD);
             robot.runPlow();
 
             switch (currentState) {
                 case SPIN_UP:
-                    // Spin up launcher
-                    // If launcher reaches target speed, go to next state.
+                    robot.setCurrentShooterState(Robot.ShooterState.SHOOTING);
+                    if (robot.shooterBottomVelocityAboveMin()) {
+                        stateTimer.reset();
+                        currentState = AutoState.SHOOT_PRELOAD;
+                    }
                     break;
 
                 case SHOOT_PRELOAD:
                     // Keep wheel at shooting speed
-                    // Run indexer
-                    // Run intake
-                    robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+                    robot.setCurrentShooterState(Robot.ShooterState.SHOOTING);
+                    robot.setCurrentIndexerState(Robot.IndexerState.FEED);
+                    robot.setCurrentIntakeState(Robot.IntakeState.INTAKING);
 
-                    if (stateTimer.seconds() >= 1) {
+                    if (stateTimer.seconds() >= 2) {
                         stateTimer.reset();
-                        currentState = AutoState.PUSH;
+                        currentState = AutoState.COMPLETE;
                     }
                     break;
 
                 case PUSH:
-                    robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+                    robot.setCurrentShooterState(Robot.ShooterState.STOP);
+                    robot.setCurrentIndexerState(Robot.IndexerState.STOP);
+                    robot.setCurrentIntakeState(Robot.IntakeState.STOP);
                     if (stateTimer.seconds() < 1) {
-                        robot.fieldCentricDrive(-0.5, 0.5, 0);
+                        robot.fieldCentricDrive(-0.1, -0.1, 0);
                     }
                     if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 3) {
-                        robot.fieldCentricDrive(0.5, -0.5, 0);
+                        robot.fieldCentricDrive(0.1, -0.1, 0);
                     } else if (stateTimer.seconds() >= 3) {
                         stateTimer.reset();
                         currentState = AutoState.LOADING_ZONE_PARK;
@@ -95,14 +102,16 @@ public class Team37244PushAuto extends LinearOpMode {
                     break;
 
                 case LOADING_ZONE_PARK:
-                    robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+                    robot.setCurrentIntakeState(Robot.IntakeState.STOP);
                     if (stateTimer.seconds() < 1) {
-                        robot.fieldCentricDrive(-0.5, -0.5, 0);
+                        robot.fieldCentricDrive(-0.3, 0, 0);
                     } else if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
-                        robot.fieldCentricDrive(-1, 0, 0);
-                    } else if (stateTimer.seconds() >= 2 && stateTimer.seconds() < 3) {
                         robot.fieldCentricDrive(0, -0.5, 0);
-                    } else if (stateTimer.seconds() >= 3) {
+                    } else if (stateTimer.seconds() >= 2 && stateTimer.seconds() < 3) {
+                        robot.fieldCentricDrive(-1, 0, 0);
+                    } else if (stateTimer.seconds() >= 3 && stateTimer.seconds() < 4) {
+                        robot.fieldCentricDrive(0, -0.5, 0);
+                    } else if (stateTimer.seconds() >= 4) {
                         stateTimer.reset();
                         currentState = AutoState.COMPLETE;
                     }

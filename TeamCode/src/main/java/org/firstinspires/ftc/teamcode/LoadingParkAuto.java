@@ -6,9 +6,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 // This is a simple auton where the bot shoots the preload and drives towards the loading zone
 
-@Autonomous(name = "Team37244SimpleParkAuto", group = "Auto")
-public class Team37244SimpleParkAuto extends LinearOpMode {
-    Team37244Robot robot;
+@Autonomous(name = "LoadingParkAuto", group = "Auto")
+public class LoadingParkAuto extends LinearOpMode {
+    Robot robot;
 
     // Autonomous timing
     private static final double AUTO_TIMEOUT_SECONDS = 29.0;
@@ -26,7 +26,7 @@ public class Team37244SimpleParkAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        robot = new Team37244Robot();
+        robot = new Robot();
 
         robot.init(hardwareMap);
 
@@ -57,14 +57,14 @@ public class Team37244SimpleParkAuto extends LinearOpMode {
 
             robot.runIntake();
             // For now, plow is always stow
-            robot.setCurrentPlowState(Team37244Robot.PlowState.STOW_HOLD);
+            robot.setCurrentPlowState(Robot.PlowState.STOW_HOLD);
             robot.runPlow();
 
             switch (currentState) {
                 case LOADING_ZONE_PARK:
-                    robot.setCurrentIntakeState(Team37244Robot.IntakeState.INTAKING);
+                    robot.setCurrentIntakeState(Robot.IntakeState.INTAKING);
                     if (stateTimer.seconds() < 1) {
-                        robot.fieldCentricDrive(0.5, -0.5, 0);
+                        robot.fieldCentricDrive(0.3, -0.8, 0);
                     } else {
                         stateTimer.reset();
                         currentState = AutoState.COMPLETE;
