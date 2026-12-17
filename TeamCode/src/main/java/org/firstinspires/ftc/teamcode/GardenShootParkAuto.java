@@ -48,7 +48,7 @@ public class GardenShootParkAuto extends LinearOpMode {
         }
 
         // Reset everything at beginning of auton
-        currentState = AutoState.DRIVE_GARDEN;
+        currentState = AutoState.SPIN_UP;
         autoTimer.reset();
         stateTimer.reset();
 
@@ -82,18 +82,20 @@ public class GardenShootParkAuto extends LinearOpMode {
 
                     if (stateTimer.seconds() >= 2) {
                         stateTimer.reset();
-                        currentState = AutoState.COMPLETE;
+                        currentState = AutoState.DRIVE_GARDEN;
                     }
                     break;
 
                 case DRIVE_GARDEN:
+                    robot.setCurrentShooterState(Robot.ShooterState.STOP);
                     robot.setCurrentIntakeState(Robot.IntakeState.INTAKING);
+                    robot.setCurrentIndexerState(Robot.IndexerState.FEED_SLOW);
                     if (stateTimer.seconds() < 1) {
-                        robot.fieldCentricDrive(-0.5, -0.5, 0);
+                        robot.fieldCentricDrive(-0.3, -0.5, 0);
                     } else if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
-                        robot.fieldCentricDrive(0.5, -0.5, 0);
+                        robot.fieldCentricDrive(0.5, -0.6, 0);
                     } else if (stateTimer.seconds() >= 2 && stateTimer.seconds() < 3) {
-                        robot.fieldCentricDrive(0, -0.5, 0);
+                        robot.fieldCentricDrive(0, -0.3, 0);
                     } else if (stateTimer.seconds() >= 3) {
                         stateTimer.reset();
                         currentState = AutoState.LOADING_ZONE_PARK;
@@ -101,13 +103,15 @@ public class GardenShootParkAuto extends LinearOpMode {
                     break;
 
                 case LOADING_ZONE_PARK:
+                    robot.setCurrentShooterState(Robot.ShooterState.STOP);
                     robot.setCurrentIntakeState(Robot.IntakeState.INTAKING);
+                    robot.setCurrentIndexerState(Robot.IndexerState.FEED_SLOW);
                     if (stateTimer.seconds() < 1) {
-                        robot.fieldCentricDrive(-0.5, 0.5, 0);
+                        robot.fieldCentricDrive(-0.5, 0.4, 0);
                     } else if (stateTimer.seconds() >= 1 && stateTimer.seconds() < 2) {
-                        robot.fieldCentricDrive(-1, 0, 0);
+                        robot.fieldCentricDrive(-1, -0.7, 0);
                     } else if (stateTimer.seconds() >= 2 && stateTimer.seconds() < 3) {
-                        robot.fieldCentricDrive(0, -0.5, 0);
+                        robot.fieldCentricDrive(0, 0, 0);
                     } else if (stateTimer.seconds() >= 3) {
                         stateTimer.reset();
                         currentState = AutoState.COMPLETE;

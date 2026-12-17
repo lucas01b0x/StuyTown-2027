@@ -33,13 +33,12 @@ public class Robot {
     private CRServo rightPlowServo = null;
     private IMU imu = null;
 
-    private final int SHOOTER_TARGET_VELOCITY = 720; //2496 RPM
-    private final double SHOOTER_MIN_VELOCITY = 720; // 2357 RPM
-    // private final double SHOOTER_P = 60;
-    private final double SHOOTER_P = 80;
+    private final int SHOOTER_TARGET_VELOCITY = 715; //2496 RPM
+    private final double SHOOTER_MIN_VELOCITY = 700; // 2357 RPM
+     private final double SHOOTER_P = 60;
+//    private final double SHOOTER_P = 80;
     private final double SHOOTER_I = 0;
     private final double SHOOTER_D = 0;
-    // private final double SHOOTER_F = 35;
     private final double SHOOTER_F = 17.3;
 
     /*
@@ -58,10 +57,10 @@ public class Robot {
     final double INDEXER_REVERSE_POWER = -1;
     final double INTAKE_POWER = 1;
     final double OUTTAKE_POWER = -1;
-    final double PLOW_DEPLOYING_POWER = 0.7;
+    final double PLOW_DEPLOYING_POWER = 0.8;
     final double PLOW_DEPLOY_HOLD_POWER = 0.1;
-    final double PLOW_STOWING_POWER = -0.7;
-    final double PLOW_STOW_HOLD_POWER = -0.5;
+    final double PLOW_STOWING_POWER = -0.8;
+    final double PLOW_STOW_HOLD_POWER = -0.8;
 
     // === STATES ===
     public enum PlowState {

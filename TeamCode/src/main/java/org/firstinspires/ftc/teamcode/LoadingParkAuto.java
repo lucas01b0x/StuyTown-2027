@@ -32,6 +32,8 @@ public class LoadingParkAuto extends LinearOpMode {
 
         // Ensure mechanisms start stopped
         robot.stopAllMotorsAndMechanisms();
+        robot.setCurrentPlowState(Robot.PlowState.STOWING);
+        robot.runPlow();
         robot.resetIMUYaw();
 
         telemetry.addLine("Autonomous initialized");
@@ -57,14 +59,14 @@ public class LoadingParkAuto extends LinearOpMode {
 
             robot.runIntake();
             // For now, plow is always stow
-            robot.setCurrentPlowState(Robot.PlowState.STOW_HOLD);
+            robot.setCurrentPlowState(Robot.PlowState.STOWING);
             robot.runPlow();
 
             switch (currentState) {
                 case LOADING_ZONE_PARK:
                     robot.setCurrentIntakeState(Robot.IntakeState.INTAKING);
                     if (stateTimer.seconds() < 1) {
-                        robot.fieldCentricDrive(0.3, -0.8, 0);
+                        robot.fieldCentricDrive(0.3, 0, 0);
                     } else {
                         stateTimer.reset();
                         currentState = AutoState.COMPLETE;
