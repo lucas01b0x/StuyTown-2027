@@ -68,7 +68,7 @@ public class GardenShootPushParkAuto extends LinearOpMode {
             switch (currentState) {
                 case SPIN_UP:
                     robot.setCurrentShooterState(Robot.ShooterState.SHOOTING);
-                    if (robot.shooterBottomVelocityAboveMin()) {
+                    if (robot.bottomShooterVelocityAboveMin() && robot.topShooterVelocityAboveMin()) {
                         stateTimer.reset();
                         currentState = AutoState.SHOOT_PRELOAD;
                     }

@@ -33,13 +33,20 @@ public class Robot {
     private CRServo rightPlowServo = null;
     private IMU imu = null;
 
-    private final int SHOOTER_TARGET_VELOCITY = 715; //2496 RPM
-    private final double SHOOTER_MIN_VELOCITY = 700; // 2357 RPM
-     private final double SHOOTER_P = 60;
-//    private final double SHOOTER_P = 80;
-    private final double SHOOTER_I = 0;
-    private final double SHOOTER_D = 0;
-    private final double SHOOTER_F = 17.3;
+    private final double TOP_SHOOTER_TARGET_VELOCITY = 1800;
+    private final double TOP_SHOOTER_MIN_VELOCITY = 1750;
+    private final double TOP_SHOOTER_P = 40;
+//    private final double TOP_SHOOTER_P = 12;
+    private final double TOP_SHOOTER_I = 0;
+    private final double TOP_SHOOTER_D = 0;
+    private final double TOP_SHOOTER_F = 15.5;
+    private final int BOTTOM_SHOOTER_TARGET_VELOCITY = 750;
+    private final double BOTTOM_SHOOTER_MIN_VELOCITY = 700;
+    private final double BOTTOM_SHOOTER_P = 60;
+//    private final double BOTTOM_SHOOTER_P = 12;
+    private final double BOTTOM_SHOOTER_I = 0;
+    private final double BOTTOM_SHOOTER_D = 0;
+    private final double BOTTOM_SHOOTER_F = 17.3;
 
     /*
      * These four variables store the power we need to apply to the motors. In other cases, we may
@@ -146,11 +153,11 @@ public class Robot {
         topShooter.setZeroPowerBehavior(FLOAT);
         topShooter.setDirection(DcMotor.Direction.FORWARD);
         topShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        topShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(40, 0, 0, 12.5));
+        topShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(TOP_SHOOTER_P, TOP_SHOOTER_I, TOP_SHOOTER_D, TOP_SHOOTER_F));
         bottomShooter.setZeroPowerBehavior(FLOAT);
         bottomShooter.setDirection(DcMotor.Direction.FORWARD);
         bottomShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        bottomShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(SHOOTER_P, SHOOTER_I, SHOOTER_D, SHOOTER_F));
+        bottomShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(BOTTOM_SHOOTER_P, BOTTOM_SHOOTER_I, BOTTOM_SHOOTER_D, BOTTOM_SHOOTER_F));
 
 
         /*
@@ -220,8 +227,8 @@ public class Robot {
         // Set Power
         switch (currentShooterState) {
             case SHOOTING:
-                topShooter.setPower(1);
-                bottomShooter.setVelocity(SHOOTER_TARGET_VELOCITY);
+                topShooter.setVelocity(TOP_SHOOTER_TARGET_VELOCITY);
+                bottomShooter.setVelocity(BOTTOM_SHOOTER_TARGET_VELOCITY);
                 break;
             case REVERSE:
                 topShooter.setPower(-1);
@@ -420,12 +427,16 @@ public class Robot {
         return topShooter.getVelocity();
     }
 
+    public boolean topShooterVelocityAboveMin() {
+        return (bottomShooter.getVelocity() >= TOP_SHOOTER_MIN_VELOCITY);
+    }
+
     public double getBottomShooterVelocity() {
         return bottomShooter.getVelocity();
     }
 
-    public boolean shooterBottomVelocityAboveMin() {
-        return (bottomShooter.getVelocity() >= SHOOTER_MIN_VELOCITY);
+    public boolean bottomShooterVelocityAboveMin() {
+        return (bottomShooter.getVelocity() >= BOTTOM_SHOOTER_MIN_VELOCITY);
     }
 
     public void setCurrentPlowState(PlowState state) {
