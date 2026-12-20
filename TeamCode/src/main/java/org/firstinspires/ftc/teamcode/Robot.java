@@ -221,7 +221,6 @@ public class Robot {
 
     /**
      * Runs shooter based on state
-     * TODO: Use a PID loop and store target RPM as constant
      */
     public void runShooter() {
         // Set Power
